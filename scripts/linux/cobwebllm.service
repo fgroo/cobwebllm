@@ -1,0 +1,35 @@
+# CobwebLLM — systemd User Service
+# Hält CobwebLLM vom Lebenszyklus der Harnesses entkoppelt (wie der Windows-Watchdog).
+#
+# Installation:
+#   mkdir -p ~/.config/systemd/user
+#   cp scripts/linux/cobwebllm.service ~/.config/systemd/user/
+#   # ExecStart unten an den Installationspfad anpassen!
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now cobwebllm.service
+#   journalctl --user -u cobwebllm.service -f
+#
+# Start vor dem Login (Dauerbetrieb, einmalig mit Admin-Rechten):
+#   sudo loginctl enable-linger "$USER"
+#
+# Wird eine zweite Instanz von Hand gestartet, beendet sich der Service mit Exit 0 und versucht
+# es alle 10 s erneut (Restart=always ohne Start-Limit), bis die manuelle Instanz endet.
+
+[Unit]
+Description=CobwebLLM Local AI PII-Filter & Agent Guard
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=%h/.local/lib/cobwebllm/cobwebllm -no-browser -backend ipc_worker -worker http://127.0.0.1:${COBWEBLLM_SIDECAR_PORT}/classify -timeout 15
+Restart=always
+RestartSec=10
+# Ohne XDG_RUNTIME_DIR (cron, ssh ohne Login) fielen Lock und Socket auf /tmp zurück und eine
+# zweite Instanz würde nicht aneinander vorbeilaufen.
+Environment=XDG_RUNTIME_DIR=/run/user/%U
+Environment=COBWEBLLM_SIDECAR_PORT=9001
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

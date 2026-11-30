@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Asymmetrische schmale weiße ovale Cartoon-Augen hinter einem groben Spinnennetz">
+  
+  <g id="eyes" fill="#FFFFFF">
+    
+    <path d="M 72 117
+         C 84 116, 94 131, 95 151
+         C 96 172, 89 187, 78 188
+         C 67 189, 58 173, 57 153
+         C 56 132, 61 118, 72 117 Z" />
+
+    
+    <path d="M 178 101
+         C 187 103, 191 117, 187 133
+         C 184 149, 174 161, 166 159
+         C 158 157, 153 143, 157 127
+         C 160 111, 169 99, 178 101 Z" />
+  </g>
+
+  
+  <g id="web" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path stroke-width="16" d="M 126 84 Q 108 62 90 44" />
+    <path stroke-width="12" d="M 126 84 Q 152 67 176 48" />
+
+    
+    <path stroke-width="14.5" d="M 126 84 Q 72 82 38 122" />
+    <path stroke-width="11" d="M 126 84 Q 174 98 212 74" />
+
+    
+    <path stroke-width="11.5" d="M 90 44 Q 132 64 176 48" />
+    <path stroke-width="10" d="M 46.5 113 Q 68 74 90 44" />
+    <path stroke-width="9" d="M 176 48 Q 182 70 200 80" />
+
+    
+    <path stroke-width="13.5" d="M 126 84 C 121 116, 123 149, 129 182" />
+    <path stroke-width="13" d="M 129 182 Q 174 166 216 174" />
+
+    
+    <path stroke-width="12" d="M 38 194 Q 84 226 129 182" />
+    <path stroke-width="11.5" d="M 41.4 118 Q 22 156 38 194" />
+    <path stroke-width="11.5" d="M 129 182 Q 134 200 140 218" />
+    <path stroke-width="10.5" d="M 208 76 Q 201 125 214 174" />
+    <path stroke-width="10.5" d="M 129 182 Q 158 194 186 206" />
+    <path stroke-width="10.5" d="M 79 208 L 68 221" />
+
+    
+    <path stroke-width="9" d="M 70 219 Q 106 212 139 216" />
+    <path stroke-width="8.5" d="M 139 216 Q 160 202 182 204" />
+    <path stroke-width="8.5" d="M 182 204 Q 189 186 204 173" />
+
+    
+    <circle cx="126" cy="84" r="9.5" fill="#FFFFFF" stroke="none" />
+    <circle cx="129" cy="182" r="8" fill="#FFFFFF" stroke="none" />
+  </g>
+
+  
+  <g id="web-tips" fill="#FFFFFF">
+    <path d="M 95.7 38.3 L 81.0 29.0 A 4.2 4.2 0 0 0 75.0 35.0 L 84.3 49.7 Z" />
+    <path d="M 179.5 52.8 L 193.1 39.8 A 3.5 3.5 0 0 0 188.9 34.2 L 172.5 43.2 Z" />
+    <path d="M 32.5 117.3 L 23.0 133.4 A 4.0 4.0 0 0 0 29.0 138.6 L 43.5 126.7 Z" />
+    <path d="M 215.0 78.6 L 227.7 67.7 A 3.2 3.2 0 0 0 224.3 62.3 L 209.0 69.4 Z" />
+    <path d="M 35.0 188.8 L 24.2 198.0 A 3.5 3.5 0 0 0 27.8 204.0 L 41.0 199.2 Z" />
+    <path d="M 214.6 180.4 L 229.3 180.4 A 3.5 3.5 0 0 0 230.7 173.6 L 217.4 167.6 Z" />
+    <path d="M 64.1 217.5 L 56.8 229.0 A 3.0 3.0 0 0 0 61.2 233.0 L 71.9 224.5 Z" />
+    <path d="M 134.6 219.9 L 142.0 233.1 A 3.2 3.2 0 0 0 148.0 230.9 L 145.4 216.1 Z" />
+    <path d="M 183.8 210.8 L 197.7 214.7 A 3.0 3.0 0 0 0 200.3 209.3 L 188.2 201.2 Z" />
+  </g>
+</svg>

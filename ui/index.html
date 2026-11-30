@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CobwebLLM</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png?v=8" />
+  <link rel="alternate icon" type="image/x-icon" href="/favicon.ico?v=8" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Calm, minimal top bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="connDot" title="Backend verbunden"></span>
+        <svg class="brand-mascot" viewBox="0 0 256 256" width="36" height="36" role="img" aria-label="CobwebLLM Maskottchen: Augen hinter einem Spinnennetz mit verjuengten, abgerundeten Enden auf transparentem Hintergrund">
+          <g id="cw-eyes" fill="#FFFFFF">
+            <path d="M 72 117 C 84 116, 94 131, 95 151 C 96 172, 89 187, 78 188 C 67 189, 58 173, 57 153 C 56 132, 61 118, 72 117 Z" />
+            <path d="M 178 101 C 187 103, 191 117, 187 133 C 184 149, 174 161, 166 159 C 158 157, 153 143, 157 127 C 160 111, 169 99, 178 101 Z" />
+          </g>
+          <g id="cw-web" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="16" d="M 126 84 Q 108 62 90 44" />
+            <path stroke-width="12" d="M 126 84 Q 152 67 176 48" />
+            <path stroke-width="14.5" d="M 126 84 Q 72 82 38 122" />
+            <path stroke-width="11" d="M 126 84 Q 174 98 212 74" />
+            <path stroke-width="11.5" d="M 90 44 Q 132 64 176 48" />
+            <path stroke-width="10" d="M 46.5 113 Q 68 74 90 44" />
+            <path stroke-width="9" d="M 176 48 Q 182 70 200 80" />
+            <path stroke-width="13.5" d="M 126 84 C 121 116, 123 149, 129 182" />
+            <path stroke-width="13" d="M 129 182 Q 174 166 216 174" />
+            <path stroke-width="12" d="M 38 194 Q 84 226 129 182" />
+            <path stroke-width="11.5" d="M 41.4 118 Q 22 156 38 194" />
+            <path stroke-width="11.5" d="M 129 182 Q 134 200 140 218" />
+            <path stroke-width="10.5" d="M 208 76 Q 201 125 214 174" />
+            <path stroke-width="10.5" d="M 129 182 Q 158 194 186 206" />
+            <path stroke-width="10.5" d="M 79 208 L 68 221" />
+            <path stroke-width="9" d="M 70 219 Q 106 212 139 216" />
+            <path stroke-width="8.5" d="M 139 216 Q 160 202 182 204" />
+            <path stroke-width="8.5" d="M 182 204 Q 189 186 204 173" />
+            <circle cx="126" cy="84" r="9.5" fill="#FFFFFF" stroke="none" />
+            <circle cx="129" cy="182" r="8" fill="#FFFFFF" stroke="none" />
+          </g>
+          <g id="cw-web-tips" fill="#FFFFFF">
+            <path d="M 95.7 38.3 L 81.0 29.0 A 4.2 4.2 0 0 0 75.0 35.0 L 84.3 49.7 Z" />
+            <path d="M 179.5 52.8 L 193.1 39.8 A 3.5 3.5 0 0 0 188.9 34.2 L 172.5 43.2 Z" />
+            <path d="M 32.5 117.3 L 23.0 133.4 A 4.0 4.0 0 0 0 29.0 138.6 L 43.5 126.7 Z" />
+            <path d="M 215.0 78.6 L 227.7 67.7 A 3.2 3.2 0 0 0 224.3 62.3 L 209.0 69.4 Z" />
+            <path d="M 35.0 188.8 L 24.2 198.0 A 3.5 3.5 0 0 0 27.8 204.0 L 41.0 199.2 Z" />
+            <path d="M 214.6 180.4 L 229.3 180.4 A 3.5 3.5 0 0 0 230.7 173.6 L 217.4 167.6 Z" />
+            <path d="M 64.1 217.5 L 56.8 229.0 A 3.0 3.0 0 0 0 61.2 233.0 L 71.9 224.5 Z" />
+            <path d="M 134.6 219.9 L 142.0 233.1 A 3.2 3.2 0 0 0 148.0 230.9 L 145.4 216.1 Z" />
+            <path d="M 183.8 210.8 L 197.7 214.7 A 3.0 3.0 0 0 0 200.3 209.3 L 188.2 201.2 Z" />
+          </g>
+        </svg>
+        <span class="brand-name">CobwebLLM</span>
+        <span class="version-pill"></span>
+        <span class="active-harness-pill hidden" id="activeHarnessPill"></span>
+        <span class="adapter-pill hidden" id="activeAdapterPill"></span>
+      </div>
+
+      <!-- Exactly 2 Tabs -->
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" id="tabBtnSetup" data-tab="setup" role="tab" aria-selected="true">
+          <span class="tab-icon">◎</span> Einrichtung
+        </button>
+        <button class="tab-btn" id="tabBtnLive" data-tab="live" role="tab" aria-selected="false">
+          <span class="tab-icon">⇄</span> Live-Filter
+          <span class="live-badge hidden" id="liveBadge">aktiv</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="ghost-btn" id="btnDemo" title="Demo inkl. Tokenizer-Animation & Rückstellung">
+          ▶ Demo
+        </button>
+        <button class="ghost-btn firewall-btn" id="btnAgentFirewall" title="Agent-Firewall (Tool-Call-Freigabe & Verlauf) umschalten" aria-pressed="false">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.4-2.9 7.8-7 9.8-4.1-2-7-5.4-7-9.8V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>
+          <span id="fwLabel">Agent-Firewall</span>
+        </button>
+        <button class="ghost-btn" id="btnDevMode" title="Entwicklermodus umschalten" aria-pressed="false">
+          { } Dev
+        </button>
+        <button class="icon-btn" id="btnTheme" title="Hell / Dunkel wechseln" aria-label="Theme wechseln">
+          ☀
+        </button>
+        <button class="ghost-btn power-btn" id="btnPower" title="Filter pausieren / ungefilterten Durchlauf umschalten (alle Harnesses laufen weiter)" aria-pressed="false">
+          ⏻
+        </button>
+      </div>
+    </header>
+
+    <!-- Backend nicht erreichbar: ein deutliches Band statt "toter" Knöpfe -->
+    <div class="backend-lost-banner hidden" id="backendLostBanner">
+      <span>&#9888; <strong>Verbindung zum CobwebLLM-Prozess unterbrochen</strong>, verbinde automatisch neu&hellip;</span>
+    </div>
+
+    <!-- Unfiltered Passthrough Banner (shown when Power button pauses CobwebLLM) -->
+    <div class="bypass-banner hidden" id="bypassBanner">
+      <div class="bypass-left">
+        <span class="bypass-dot"></span>
+        <span><strong>Filter ist AUS</strong>, alle laufenden Harnesses laufen ungefiltert weiter (Durchlauf-Modus).</span>
+      </div>
+      <div class="bypass-actions">
+        <button class="mini-btn primary-mini" id="btnResumeFilter">⏻ Filter wieder einschalten</button>
+        <button class="mini-btn danger-mini" id="btnHardShutdown" title="Beendet den CobwebLLM-Prozess vollständig (Proxy-Port 8899 wird geschlossen)">Prozess beenden</button>
+      </div>
+    </div>
+
+    <!-- Developer Bar (hidden by default) -->
+    <section class="dev-bar hidden" id="devBar">
+      <div class="dev-row">
+        <div class="dev-item">
+          <span class="dev-label">Inference / Plugin</span>
+          <select id="selectBackend">
+            <option value="pre_scan">Go Pre-Scan (&lt;0.2ms)</option>
+            <option value="llama_cpp">llama.cpp (GBNF + KV-Cache)</option>
+            <option value="ipc_worker">External worker IPC</option>
+          </select>
+          <input type="text" id="inputWorkerURL" placeholder="http://127.0.0.1:8081 oder :9001/classify" />
+          <input type="number" id="inputTimeoutSec" min="2" max="120" value="15" title="Timeout (Sekunden)" class="num-input" />
+          <select id="selectFailMode" title="Verhalten bei Worker-Timeout">
+            <option value="fail_open">Fail-Open (Pre-Scan)</option>
+            <option value="fail_closed">Fail-Closed (Block)</option>
+          </select>
+          <label class="dev-check" title="Für Decoder-LLMs (>4k Kontext): größeres Chunk-Fenster">
+            <input type="checkbox" id="chkLongContext" /> Langkontext
+          </label>
+          <button class="mini-btn primary-mini" id="btnSaveInfer">Speichern</button>
+        </div>
+
+        <div class="dev-item">
+          <span class="dev-label">Tokenizer-Anim (A/B)</span>
+          <select id="selectAnimVariant" title="Animation in Element 2 für A/B-Testing wechseln">
+            <option value="morph">A: Token-Morph (Flip)</option>
+            <option value="scramble">B: Cipher-Tokenizer</option>
+            <option value="wave">C: Scan-Wave (Sweep)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dev-row">
+        <div class="dev-item">
+          <span class="dev-label">Proxy / IPC</span>
+          <code id="devProxyAddr">127.0.0.1:8899</code>
+          <code id="devIPCAddr">http://127.0.0.1:8898</code>
+          <code id="devSockPath" class="hidden" title="Zertifikatsfreier Unix-Domain-Socket"></code>
+          <button class="mini-btn" id="btnToggleSysProxy">System-Proxy: Aus</button>
+          <button class="mini-btn" id="btnResetProxy">Proxy-Notfall-Reset</button>
+          <button class="mini-btn danger-mini" id="btnDevHardShutdown" title="Beendet den CobwebLLM-Prozess komplett">Prozess beenden</button>
+        </div>
+        <div class="dev-item">
+          <span class="dev-label">LAN NO_PROXY</span>
+          <input type="text" id="inputLANBypass" placeholder="192.168.0.0/16,10.0.0.0/8,*.local" />
+          <button class="mini-btn" id="btnSaveLAN">OK</button>
+        </div>
+        <div class="dev-item">
+          <span class="dev-label">RAM-Cache</span>
+          <code id="devCacheCount">0 Blöcke</code>
+          <button class="mini-btn" id="btnClearCache">Leeren</button>
+        </div>
+      </div>
+
+      <div class="dev-row">
+        <div class="dev-item">
+          <span class="dev-label">llama.cpp / GGUF</span>
+          <input type="text" id="inputLlamaBin" placeholder="Pfad zu llama-server.exe (optional)" />
+          <input type="text" id="inputLlamaModel" placeholder="Pfad zu modell.gguf" />
+          <input type="number" id="inputLlamaNGL" value="99" min="0" max="200" class="num-input" title="GPU-Layer (-ngl)" />
+          <button class="mini-btn" id="btnStartLlama">Server starten</button>
+          <button class="mini-btn" id="btnStopLlama">Stopp</button>
+          <span class="dev-badge" id="devLlamaState">Aus</span>
+          <span class="dev-badge" id="devPluginCount">0 Plugins</span>
+        </div>
+        <div class="dev-item">
+          <span class="dev-label">CA</span>
+          <code id="devCAPath">…</code>
+        </div>
+      </div>
+
+      <!-- Filter-Ticker Telemetry (now cleanly tucked inside Developer Mode!) -->
+      <div class="dev-row">
+        <div class="filter-ticker" id="filterTicker">
+          <div class="ticker-steps">
+            <span class="t-step" id="tStep1"><span class="t-ico" id="tStep1Ico">✓</span> Empfangen</span>
+            <span class="t-sep">─</span>
+            <span class="t-step" id="tStep2"><span class="t-ico spin-ico" id="tStep2Ico">◌</span> <span id="tStep2Txt">Scan</span></span>
+            <span class="t-sep">─</span>
+            <span class="t-step" id="tStep3"><span class="t-ico" id="tStep3Ico">·</span> <span id="tStep3Txt">Maskiert</span></span>
+            <span class="t-sep">─</span>
+            <span class="t-step" id="tStep4"><span class="t-ico wait-ico" id="tStep4Ico">→</span> <span id="tStep4Txt">An LLM</span></span>
+          </div>
+          <div class="ticker-sub" id="tickerSub">Noch kein aktiver Turn.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: EINRICHTUNG / START (PASSIVES WPS + LAUNCHER)      -->
+    <!-- ========================================================= -->
+    <main class="view active" id="viewSetup">
+      <div class="setup-stage">
+
+        <section class="wps-card">
+          <div class="wps-visual">
+            <div class="wps-ring ring-1"></div>
+            <div class="wps-ring ring-2"></div>
+            <button class="wps-button" id="btnWPS">
+              <span class="wps-symbol" id="wpsSymbol">◉</span>
+              <span class="wps-title" id="wpsTitle">Erkennen</span>
+              <span class="wps-sub" id="wpsSub">„WPS“-Radar</span>
+            </button>
+          </div>
+          <p class="wps-hint" id="wpsHint">
+            Findet laufende KI-Apps automatisch<br>(IPv4 &amp; IPv6, 500 ms), ohne globalen<br>System-Proxy und ohne Verbindungs-Lockout.
+          </p>
+
+          <div class="trust-row" id="trustRow">
+            <span class="trust-dot" id="trustDot"></span>
+            <span class="trust-text" id="trustText">Prüfe lokales Zertifikat…</span>
+            <button class="soft-btn hidden" id="btnTrustCA">Aktivieren</button>
+          </div>
+
+          <div class="radar-box hidden" id="radarBox">
+            <div class="radar-title">Aktive KI-Verbindungen gefunden</div>
+            <div class="radar-list" id="radarList"></div>
+          </div>
+        </section>
+
+        <section class="launcher-card">
+          <div class="profiles-section hidden" id="profilesSection">
+            <div class="section-head">
+              <h2>Gespeicherte Profile</h2>
+              <span class="section-sub">1-Klick Neustart &amp; Schutz</span>
+            </div>
+            <div class="profile-chips" id="profileChips"></div>
+          </div>
+
+          <div class="section-head">
+            <h2>KI-Harness starten</h2>
+            <div class="capture-mode-switch" title="Capture-Layer für neue Starts wählen">
+              <button class="mode-pill active" id="modeEnvProxy" data-mode="env_proxy">Env-Proxy</button>
+              <button class="mode-pill" id="modeRuntimeHook" data-mode="runtime_hook">Runtime-Hook (ohne CA)</button>
+            </div>
+          </div>
+
+          <div class="harness-grid" id="harnessGrid"></div>
+
+          <div class="custom-launch-wrap">
+            <div class="custom-launch">
+              <input type="text" id="customHarnessInput" placeholder="Eigenes Harness (.exe Pfad oder CLI-Befehl, z. B. deepseek)" />
+              <select id="customHarnessKind" aria-label="Typ">
+                <option value="gui">App</option>
+                <option value="cli">CLI</option>
+              </select>
+              <button class="primary-btn" id="btnLaunchCustom">Starten</button>
+            </div>
+            <div class="launch-options">
+              <label class="opt-check">
+                <input type="checkbox" id="chkRestartRunning" checked />
+                Laufende App sauber mit Schutz neu starten
+              </label>
+              <label class="opt-check">
+                <input type="checkbox" id="chkInterceptLocal" />
+                Lokale LLMs (127.0.0.1) mitfiltern
+              </label>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: LIVE-FILTER (FULLSCREEN 3-COLUMN FLOW STAGE)       -->
+    <!-- ========================================================= -->
+    <main class="view" id="viewLive">
+      <div class="flow-banner" id="flowBanner">
+        <div class="flow-pill" id="flowDirectionPill">
+          <span class="flow-dot"></span>
+          <span id="flowDirectionText">Bereit für KI-Traffic</span>
+        </div>
+        <div class="flow-meta">
+          <span class="meta-chip" id="metaModel">Modell: —</span>
+          <span class="meta-chip" id="metaProtocol">Protokoll: —</span>
+          <span class="meta-chip" id="metaEndpoint">Endpoint: —</span>
+        </div>
+      </div>
+
+      <div class="three-col-stage">
+
+        <!-- ELEMENT 1 (LINKS): Dynamische Pipe-Ansicht (Eingabe vom Harness -> LLM/Agent Endpoint -> Ausgabe ans Harness) -->
+        <section class="stage-col col-1" id="col1">
+          <div class="col-header">
+            <div class="col-badge">1</div>
+            <div class="col-titles">
+              <h3 id="col1Title">Eingabe vom Harness</h3>
+              <span class="col-sub" id="col1Sub">Wartet auf Nachricht oder Antwort-Stream</span>
+            </div>
+            <span class="role-tag hidden" id="col1RoleTag">User</span>
+          </div>
+
+          <div class="col-body">
+            <div class="identity-strip">
+              <div class="id-field">
+                <span class="id-label">Modell</span>
+                <span class="id-val" id="cardModelVal">—</span>
+              </div>
+              <div class="id-field">
+                <span class="id-label">Endpoint</span>
+                <span class="id-val" id="cardEndpointVal">—</span>
+              </div>
+            </div>
+
+            <div class="message-canvas" id="col1Content">
+              <div class="empty-state">
+                <div class="empty-icon">◎</div>
+                <p>Wartet auf Anfrage vom Harness</p>
+                <button class="soft-btn" id="btnEmptyDemo">Demo-Fluss ansehen</button>
+              </div>
+            </div>
+
+            <!-- Only shown when Agent-Firewall is ON -->
+            <div class="tool-stream-box hidden firewall-only" id="toolStreamBox">
+              <div class="tool-stream-head">
+                <span class="pulse-ring"></span>
+                <span class="tool-stream-label" id="toolStreamLabel">Tool-Call erkannt · wird gepuffert…</span>
+                <span class="tool-tag-pill" id="toolStreamName">tool</span>
+              </div>
+              <pre class="tool-stream-code" id="toolStreamCode"></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- SYMBOLIC FLOW CONNECTOR 1 <-> 2
+             - flow-stream: fließender Balken OHNE Pfeil (wartet auf EOS / neue Passagen)
+             - idle: komplett ruhig (während Tokenizer in 2 arbeitet & nach Abschluss)
+             - return-left: Pfeil-Animation nach links (←) zurück zu Element 1 nach Abschluss in 2 -->
+        <div class="flow-connector" id="conn12" aria-hidden="true">
+          <div class="connector-track" id="connTrack12">
+            <div class="connector-pulse"></div>
+          </div>
+          <div class="connector-arrow hidden" id="arrow12">←</div>
+        </div>
+
+        <!-- ELEMENT 2 (MITTE): PII-Filter / Tokenizer & Rückstellung + EU AI Act Verlauf -->
+        <section class="stage-col col-2" id="col2">
+          <div class="col-header">
+            <div class="col-badge">2</div>
+            <div class="col-titles">
+              <h3 id="col2Title">PII-Filter &amp; Tokenizer</h3>
+              <span class="col-sub" id="col2Sub">Erkennt sensible Passagen &amp; pseudonymisiert</span>
+            </div>
+            <span class="cache-pill hidden dev-only" id="cachePill">Cache: —</span>
+            <span class="signal-pill idle" id="signalPill">Bereit</span>
+          </div>
+
+          <div class="col-body col-2-body">
+
+            <!-- Only shown when Agent-Firewall is ON -->
+            <div class="tool-gate-card hidden firewall-only" id="toolGateCard">
+              <div class="tool-gate-head">
+                <span class="gate-badge">Agent-Firewall · Freigabe nötig</span>
+                <strong id="gateToolName">pwsh</strong>
+                <span class="gate-risk" id="gateRiskBadge">Risiko</span>
+              </div>
+              <div class="gate-reason" id="gateReason"></div>
+              <pre class="gate-args" id="gateMaskedArgs"></pre>
+              <div class="gate-actions">
+                <button class="gate-btn approve" id="btnGateApprove">✓ Freigeben &amp; ausführen</button>
+                <button class="gate-btn reject" id="btnGateReject">✕ Blockieren</button>
+              </div>
+            </div>
+
+            <div class="alert-banner hidden" id="alertBanner">
+              <span class="alert-dot">!</span>
+              <span id="alertBannerText"></span>
+            </div>
+
+            <div class="canvas-stage" id="col2Stage">
+              <div class="canvas-fx" id="col2Fx" aria-hidden="true"></div>
+              <div class="message-canvas" id="col2Content">
+                <div class="empty-state subtle">
+                  <p>Neue Passagen werden hier sichtbar durch den Tokenizer maskiert und bei Antworten zurückverwandelt.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Only shown when Agent-Firewall is ON -->
+            <div class="rehydrate-tool-box hidden firewall-only" id="rehydrateToolBox">
+              <div class="rehydrate-head">
+                <span class="check-dot" id="rehydrateToolIcon">✓</span>
+                <span id="rehydrateToolTitle">Tool-Parameter zurückgestellt</span>
+              </div>
+              <pre class="rehydrate-code" id="rehydrateToolCode"></pre>
+            </div>
+
+            <div class="dispatch-signal" id="dispatchSignal">
+              <span class="dispatch-dot"></span>
+              <span class="dispatch-text" id="dispatchText">Kein aktiver Transfer</span>
+              <span class="dispatch-dir" id="dispatchDir">•</span>
+            </div>
+
+            <!-- Collapsed by default: EU AI Act Verlauf -->
+            <div class="audit-drawer" id="auditDrawer">
+              <div class="audit-header-row">
+                <button class="audit-toggle" id="btnAuditToggle" aria-expanded="false">
+                  <span class="audit-toggle-left">
+                    <span class="audit-shield">§</span>
+                    <span>EU AI Act Verlauf</span>
+                    <span class="audit-count" id="auditCount">0</span>
+                  </span>
+                  <span class="audit-chevron" id="auditChevron">▾</span>
+                </button>
+                <a class="export-btn hidden" id="btnAuditExport" href="/api/audit/export" download title="Vollständiges JSONL-Audit exportieren">
+                  ↓ JSONL
+                </a>
+              </div>
+              <div class="audit-list hidden" id="auditList">
+                <div class="audit-empty">Noch keine Einträge. Gespeichert werden ausschließlich gefilterte Prozess-Traces (EU AI Act Art. 12/14).</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SYMBOLIC FLOW CONNECTOR 2 <-> 3 -->
+        <div class="flow-connector subtle" id="conn23" aria-hidden="true">
+          <div class="connector-track">
+            <div class="connector-pulse"></div>
+          </div>
+          <div class="connector-arrow">⋮</div>
+        </div>
+
+        <!-- ELEMENT 3 (RECHTS): Gefilterte Tokens (Vorher/Nachher), Optional Tool-Call-Verlauf & System-Prompt Parser -->
+        <section class="stage-col col-3" id="col3">
+          <div class="col-header">
+            <div class="col-badge">3</div>
+            <div class="col-titles">
+              <h3>Tokens &amp; Parser</h3>
+              <span class="col-sub">Vorher / Nachher · Schema</span>
+            </div>
+          </div>
+
+          <div class="col-body col-3-body">
+            <div class="sub-panel">
+              <div class="sub-panel-head">
+                <span>Gefilterte Tokens</span>
+                <span class="count-chip" id="tokenCountChip">0</span>
+              </div>
+              <div class="token-list" id="tokenList">
+                <div class="mini-empty">Noch keine gefilterten Wörter</div>
+              </div>
+            </div>
+
+            <!-- Hidden when Agent-Firewall is OFF (pure PII filter mode!) -->
+            <div class="sub-panel hidden firewall-only" id="parsedToolsPanel">
+              <div class="sub-panel-head">
+                <span>Tool-Call Autorisierung</span>
+                <span class="count-chip" id="toolCountChip">0</span>
+              </div>
+              <div class="parsed-tools-list" id="parsedToolsList">
+                <div class="mini-empty">Noch keine Tool-Aufrufe</div>
+              </div>
+            </div>
+
+            <div class="sub-panel parser-panel">
+              <div class="sub-panel-head">
+                <span>System-Prompt · Dynamischer Parser</span>
+                <span class="parser-badge" id="parserModeBadge">Wartet</span>
+              </div>
+              <div class="parser-tags-wrap" id="parserToolsWrap">
+                <div class="mini-empty">Erkennt Tools &amp; Tags automatisch beim ersten Request</div>
+              </div>
+              <div class="dev-only hidden" id="devSystemSnippetBox">
+                <div class="dev-snippet-label">System-Prompt Auszug</div>
+                <pre class="dev-snippet" id="devSystemSnippet"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

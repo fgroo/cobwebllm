@@ -1,0 +1,15 @@
+# One tree, two platforms: text is stored as LF; each script type checks out in the
+# form its platform needs. Keeps Windows editors from turning Linux scripts into CRLF
+# and Linux tools from stripping Windows scripts to LF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.go text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.ico binary
+*.png binary
+*.syso binary

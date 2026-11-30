@@ -1,0 +1,24 @@
+# Build-Artefakte
+bin/
+dist/
+cobwebllm
+cobwebllm.exe
+*.syso
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+sidecar/.venv/
+
+# Modelle (NIEMALS committen: NVIDIA-Lizenz)
+*.bin
+*.safetensors
+models/
+section-04*.py
+gliner-pii/
+
+# Laufzeitdaten
+*.log
+traffic/
+.cobwebllm/
